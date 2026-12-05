@@ -3,3 +3,8 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+## Skill loadout
+- `frontend-design:frontend-design` — any new UI work.
+- `/impeccable` — polishing or critiquing the form/preview panes.
+- `context7-plugin:docs` — before coding against Next.js APIs (see warning above).

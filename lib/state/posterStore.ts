@@ -25,6 +25,8 @@ type PosterState = {
   eventCount: EventCount;
   posterHeadline: string;
   stylePrompt: string;
+  /** "auto", "custom", or a STYLE_PRESETS id. */
+  styleId: string;
   sizePreset: SizePreset;
   orientation: Orientation;
   logoCount: number;
@@ -38,6 +40,7 @@ type PosterState = {
   setEventCount: (n: EventCount) => void;
   setPosterHeadline: (s: string) => void;
   setStylePrompt: (s: string) => void;
+  setStyleId: (id: string) => void;
   setSizePreset: (s: SizePreset) => void;
   setOrientation: (o: Orientation) => void;
   setLogoCount: (n: number) => void;
@@ -64,6 +67,7 @@ export const usePosterStore = create<PosterState>((set) => ({
   eventCount: 1,
   posterHeadline: "",
   stylePrompt: "",
+  styleId: "auto",
   sizePreset: SIZE_PRESETS[0],
   orientation: "portrait",
   logoCount: 2,
@@ -82,6 +86,7 @@ export const usePosterStore = create<PosterState>((set) => ({
   setEventCount: (eventCount) => set({ eventCount }),
   setPosterHeadline: (posterHeadline) => set({ posterHeadline }),
   setStylePrompt: (stylePrompt) => set({ stylePrompt }),
+  setStyleId: (styleId) => set({ styleId }),
   setSizePreset: (sizePreset) => set({ sizePreset }),
   setOrientation: (orientation) => set({ orientation }),
   setLogoCount: (n) =>

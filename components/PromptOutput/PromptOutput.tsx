@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 import { usePosterStore } from "@/lib/state/posterStore";
 import { buildPrompt } from "@/lib/ai/promptBuilder";
+import { STYLE_PRESETS } from "@/lib/ai/stylePresets";
 import { cn } from "@/lib/utils";
 
 const CHAT_TARGETS = {
@@ -17,6 +18,7 @@ export function PromptOutput() {
     eventCount,
     posterHeadline,
     stylePrompt,
+    styleId,
     sizePreset,
     orientation,
     logoCount,
@@ -34,10 +36,12 @@ export function PromptOutput() {
       orientation === "portrait" ? sizePreset.widthMm : sizePreset.heightMm;
     const heightMm =
       orientation === "portrait" ? sizePreset.heightMm : sizePreset.widthMm;
+    const presetPrompt =
+      STYLE_PRESETS.find((p) => p.id === styleId)?.prompt ?? "";
     return buildPrompt({
       events: events.slice(0, eventCount),
       posterHeadline: eventCount > 1 ? posterHeadline : "",
-      stylePrompt,
+      stylePrompt: [presetPrompt, stylePrompt.trim()].filter(Boolean).join(", "),
       widthMm,
       heightMm,
       sizeName: sizePreset.label,
@@ -53,6 +57,7 @@ export function PromptOutput() {
     eventCount,
     posterHeadline,
     stylePrompt,
+    styleId,
     sizePreset,
     orientation,
     logoCount,

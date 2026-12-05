@@ -2,6 +2,7 @@
 
 import { usePosterStore } from "@/lib/state/posterStore";
 import { SIZE_PRESETS } from "@/lib/canvas/sizes";
+import { STYLE_PRESETS } from "@/lib/ai/stylePresets";
 import { cn } from "@/lib/utils";
 import type { LogoAreaStyle } from "@/lib/ai/types";
 
@@ -13,6 +14,8 @@ export function ControlPanel() {
     setPosterHeadline,
     stylePrompt,
     setStylePrompt,
+    styleId,
+    setStyleId,
     sizePreset,
     setSizePreset,
     orientation,
@@ -67,13 +70,39 @@ export function ControlPanel() {
         )}
       </Section>
 
-      <Section title="Style notes (optional)">
-        <textarea
-          value={stylePrompt}
-          onChange={(e) => setStylePrompt(e.target.value)}
-          className={cn(inputCls, "h-20 resize-y")}
-          placeholder="e.g. kawaii cartoon, soft pastels, hand-drawn — leave blank to let AI infer from the title"
-        />
+      <Section title="Style">
+        <select
+          value={styleId}
+          onChange={(e) => setStyleId(e.target.value)}
+          className={inputCls}
+          aria-label="Poster style"
+        >
+          <option value="auto">Auto (AI infers from title)</option>
+          {STYLE_PRESETS.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.label}
+            </option>
+          ))}
+          <option value="custom">Custom (type your own)…</option>
+        </select>
+        <Field
+          label={
+            styleId === "custom"
+              ? "Describe your style"
+              : "Extra style notes (optional)"
+          }
+        >
+          <textarea
+            value={stylePrompt}
+            onChange={(e) => setStylePrompt(e.target.value)}
+            className={cn(inputCls, "h-20 resize-y")}
+            placeholder={
+              styleId === "custom"
+                ? "e.g. vintage travel poster, screen-printed, muted teal and coral"
+                : "e.g. soft pastels, gold accents — added on top of the chosen style"
+            }
+          />
+        </Field>
       </Section>
 
       <Section title="Canvas size">
