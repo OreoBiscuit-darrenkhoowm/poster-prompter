@@ -24,8 +24,10 @@ export function PromptOutput() {
     logoCount,
     logoAreaStyle,
     includeQr,
+    qrCount,
     includePhotoSpace,
     photoSpaceBorder,
+    photoJoiningUs,
     targetChat,
     setTargetChat,
   } = usePosterStore();
@@ -49,8 +51,10 @@ export function PromptOutput() {
       logoSlots: logoCount,
       logoAreaStyle,
       includeQr,
+      qrCount,
       includePhotoSpace,
       photoSpaceBorder,
+      photoJoiningUs,
     });
   }, [
     events,
@@ -63,8 +67,10 @@ export function PromptOutput() {
     logoCount,
     logoAreaStyle,
     includeQr,
+    qrCount,
     includePhotoSpace,
     photoSpaceBorder,
+    photoJoiningUs,
   ]);
 
   const [copied, setCopied] = useState(false);

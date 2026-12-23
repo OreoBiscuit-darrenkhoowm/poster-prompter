@@ -97,7 +97,9 @@ export function buildPrompt(req: PromptInput): string {
   const reservations: string[] = [];
   if (req.includeQr) {
     reservations.push(
-      "Reserve a clean ~15% × 15% area in a lower corner for a QR code. Draw it as an EMPTY dashed-outline placeholder square. Render the label \"SCAN HERE TO REGISTER\" directly ABOVE the placeholder. Do NOT attempt to render an actual QR code — AI-generated QR codes will not scan.",
+      req.qrCount > 1
+        ? `Reserve space in the lower part of the poster for ${req.qrCount} QR codes: ${req.qrCount} equal-sized, clean ~15% × 15% squares arranged side by side with even spacing. Draw each as an EMPTY dashed-outline placeholder square. Render the label "SCAN HERE TO REGISTER" directly ABOVE each placeholder. Do NOT attempt to render actual QR codes — AI-generated QR codes will not scan.`
+        : "Reserve a clean ~15% × 15% area in a lower corner for a QR code. Draw it as an EMPTY dashed-outline placeholder square. Render the label \"SCAN HERE TO REGISTER\" directly ABOVE the placeholder. Do NOT attempt to render an actual QR code — AI-generated QR codes will not scan.",
     );
   }
   if (req.logoSlots > 0) {
@@ -112,13 +114,20 @@ export function buildPrompt(req: PromptInput): string {
     );
   }
   if (req.includePhotoSpace) {
+    const joiningUs = req.photoJoiningUs
+      ? req.photoSpaceBorder
+        ? ' Render the heading "JOINING US" directly ABOVE the bordered photo space, outside the border, styled to match the poster\'s typography.'
+        : ' Render the heading "JOINING US" directly ABOVE this quiet region, styled to match the poster\'s typography. The heading is the only text tied to the region; it must not frame or box it.'
+      : "";
     if (req.photoSpaceBorder) {
       reservations.push(
-        "Reserve one portrait-oriented space large enough for a guest-of-honour headshot to be composited in later. Draw a clearly visible, neat solid border around this photo space, with colour and thickness that complement the poster's style. Size and position are up to you. Keep the interior visually calm and free of text, using the background artwork or a coordinating non-white tone. Keep important poster content outside the border. Do NOT invent or draw any face, figure, photo content, or placeholder label inside this space.",
+        "Reserve one portrait-oriented space large enough for a guest-of-honour headshot to be composited in later. Draw a clearly visible, neat solid border around this photo space, with colour and thickness that complement the poster's style. Size and position are up to you. Keep the interior visually calm and free of text, using the background artwork or a coordinating non-white tone. Keep important poster content outside the border. Do NOT invent or draw any face, figure, photo content, or placeholder label inside this space." +
+          joiningUs,
       );
     } else {
       reservations.push(
-        "When composing the artwork, naturally include one portrait-oriented region of the scene that is visually quiet — for example a patch of sky, a plain wall, calm water, or any uncluttered area of the background — large enough that a guest-of-honour headshot can be composited on top later. Size and position are up to you. CRITICAL: this region must be part of the continuous illustration. Do NOT cut a hole, fill the area with white or any solid colour, draw a frame/box/dashed outline, or in any way visually demarcate it. The artwork must look complete and seamless on its own; the photo region is 'reserved' only in the sense that the existing background there is calm enough that a portrait can later be pasted over it without losing important detail. Do NOT invent or draw any face, figure, or photo content.",
+        "When composing the artwork, naturally include one portrait-oriented region of the scene that is visually quiet — for example a patch of sky, a plain wall, calm water, or any uncluttered area of the background — large enough that a guest-of-honour headshot can be composited on top later. Size and position are up to you. CRITICAL: this region must be part of the continuous illustration. Do NOT cut a hole, fill the area with white or any solid colour, draw a frame/box/dashed outline, or in any way visually demarcate it. The artwork must look complete and seamless on its own; the photo region is 'reserved' only in the sense that the existing background there is calm enough that a portrait can later be pasted over it without losing important detail. Do NOT invent or draw any face, figure, or photo content." +
+          joiningUs,
       );
     }
   }

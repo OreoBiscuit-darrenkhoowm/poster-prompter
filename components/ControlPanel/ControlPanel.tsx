@@ -26,10 +26,14 @@ export function ControlPanel() {
     setLogoAreaStyle,
     includeQr,
     setIncludeQr,
+    qrCount,
+    setQrCount,
     includePhotoSpace,
     setIncludePhotoSpace,
     photoSpaceBorder,
     setPhotoSpaceBorder,
+    photoJoiningUs,
+    setPhotoJoiningUs,
   } = usePosterStore();
 
   return (
@@ -169,8 +173,19 @@ export function ControlPanel() {
             onChange={(e) => setIncludeQr(e.target.checked)}
             className="accent-fuchsia-500"
           />
-          Reserve a QR-code square
+          Reserve QR-code squares
         </label>
+        {includeQr && (
+          <SegmentedControl<"1" | "2" | "3">
+            value={String(qrCount) as "1" | "2" | "3"}
+            onChange={(v) => setQrCount(Number(v) as 1 | 2 | 3)}
+            options={[
+              { value: "1", label: "1 QR" },
+              { value: "2", label: "2 QR" },
+              { value: "3", label: "3 QR" },
+            ]}
+          />
+        )}
         <label className="mt-1 flex items-center gap-2 text-xs text-zinc-300">
           <input
             type="checkbox"
@@ -181,25 +196,40 @@ export function ControlPanel() {
           Reserve a blank photo space (e.g. GOH headshot)
         </label>
         {includePhotoSpace && (
-          <Field label="GOH photo space border">
-            <select
-              value={photoSpaceBorder ? "with-border" : "without-border"}
-              onChange={(e) =>
-                setPhotoSpaceBorder(e.target.value === "with-border")
-              }
-              className={inputCls}
-            >
-              <option value="without-border">Without border</option>
-              <option value="with-border">With border</option>
-            </select>
-          </Field>
+          <>
+            <Field label="GOH photo space border">
+              <select
+                value={photoSpaceBorder ? "with-border" : "without-border"}
+                onChange={(e) =>
+                  setPhotoSpaceBorder(e.target.value === "with-border")
+                }
+                className={inputCls}
+              >
+                <option value="without-border">Without border</option>
+                <option value="with-border">With border</option>
+              </select>
+            </Field>
+            <label className="flex items-center gap-2 text-xs text-zinc-300">
+              <input
+                type="checkbox"
+                checked={photoJoiningUs}
+                onChange={(e) => setPhotoJoiningUs(e.target.checked)}
+                className="accent-fuchsia-500"
+              />
+              Add a &ldquo;Joining us&rdquo; heading above the photo space
+            </label>
+          </>
         )}
         <p className="mt-1 text-[10px] text-zinc-500">
           The prompt will ask the AI to leave clean space for {logoCount} logo
           {logoCount === 1 ? "" : "s"}
-          {includeQr ? ", a QR placeholder" : ""}
+          {includeQr
+            ? qrCount > 1
+              ? `, ${qrCount} QR placeholders`
+              : ", a QR placeholder"
+            : ""}
           {includePhotoSpace
-            ? `, and a GOH photo space ${photoSpaceBorder ? "with" : "without"} a border`
+            ? `, and a GOH photo space ${photoSpaceBorder ? "with" : "without"} a border${photoJoiningUs ? " and a “Joining us” heading" : ""}`
             : ""}. Add them
           yourself in your design tool after Gemini exports the image.
         </p>

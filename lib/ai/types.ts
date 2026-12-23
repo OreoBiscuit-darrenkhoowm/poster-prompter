@@ -26,6 +26,10 @@ export type PromptInput = {
   logoSlots: number;
   logoAreaStyle: LogoAreaStyle;
   includeQr: boolean;
+  /** Number of QR placeholders (1–3) when includeQr is true. */
+  qrCount: number;
   includePhotoSpace: boolean;
   photoSpaceBorder: boolean;
+  /** Render a "JOINING US" heading next to the GOH photo space. */
+  photoJoiningUs: boolean;
 };
